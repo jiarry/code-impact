@@ -40,51 +40,7 @@ swift run swift-impact .
 swift run swift-impact . --base main --target HEAD --format json
 swift run swift-impact . --cursor <previous-cursor>
 ```
-Output
-Modified:
-- LocationManager.swift
-- GPSDataSource.swift
-- MapViewController.swift
 
-Code Change Impact Analysis
-
-1. Modified Components
-
-- LocationManager
-- GPSDataSource
-- MapViewController
-
-2. Potentially Affected Features
-
-- GPS Positioning
-- External GPS Device Connection
-- Current Location Display
-- Map Position Tracking
-- Location Update Notifications
-
-3. Dependency Analysis
-
-LocationManager
-    ├── GPSDataSource
-    ├── ExternalAccessoryManager
-    ├── MapViewController
-    └── LocationDisplayManager
-
-4. Risk Assessment
-
-Risk Level: HIGH
-
-Reason:
-- LocationManager is a shared component.
-- Multiple modules depend on its location update mechanism.
-- Changes may affect both internal GPS and external GPS workflows.
-
-5. Suggested Tests
-
-- Internal GPS positioning
-- External GPS connection/disconnection
-- Location update callback
-- Map location display
 ## Development
 
 ```sh
